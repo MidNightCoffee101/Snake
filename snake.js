@@ -1,5 +1,7 @@
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
+const deathScreen = document.getElementById('deathScreen');
+const deathScore = document.getElementById('deathScore');
 
 const gridSize = 20;
 const canvasSize = 400;
@@ -88,6 +90,8 @@ function gameLoop() {
 
     if (checkCollision()) {
         document.getElementById('finalScore').textContent = `Final Score: ${score}`;
+        deathScore.textContent = `Final Score: ${score}`;
+        showDeathScreen();
         resetGame();
         return;
     }
@@ -112,6 +116,7 @@ function startGame() {
     direction = { x: gridSize, y: 0 };
     food = [];
     generateFood();
+    hideDeathScreen();
     gameLoop();
 }
 
@@ -121,17 +126,27 @@ function resetGame() {
     snake = [{ x: gridSize * 5, y: gridSize * 5 }];
     direction = { x: gridSize, y: 0 };
     food = [];
-    document.getElementById('score').textContent = `Score: 0`;
+    score = 0;
+    document.getElementById('score').textContent = `Score: ${score}`;
     document.getElementById('finalScore').textContent = `Final Score: ${score}`;
 }
 
+function showDeathScreen() {
+    deathScreen.style.display = 'flex';
+}
+
+function hideDeathScreen() {
+    deathScreen.style.display = 'none';
+}
+
 document.getElementById('startButton').addEventListener('click', startGame);
-document.getElementById('resetButton').addEventListener('click', resetGame);
+document.getElementById('resetButton').addEventListener('click', () => {
+    resetGame();
+    if (!gameStarted) startGame();
+});
 
 document.addEventListener('keydown', event => {
     if (!gameStarted) return;
-
-    console.log(`Key pressed: ${event.key}`);
 
     switch (event.key) {
         case 'ArrowUp':
@@ -146,19 +161,17 @@ document.addEventListener('keydown', event => {
         case 'ArrowRight':
             if (direction.x === 0) direction = { x: gridSize, y: 0 };
             break;
-        case 'w':
+        case 'W':
             if (direction.y === 0) direction = { x: 0, y: -gridSize };
             break;
-        case 's':
+        case 'S':
             if (direction.y === 0) direction = { x: 0, y: gridSize };
             break;
-        case 'a':
+        case 'A':
             if (direction.x === 0) direction = { x: -gridSize, y: 0 };
             break;
-        case 'd':
+        case 'D':
             if (direction.x === 0) direction = { x: gridSize, y: 0 };
-            break;
-        default:
             break;
     }
 });
