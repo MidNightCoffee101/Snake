@@ -2,6 +2,7 @@ const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 const deathScreen = document.getElementById('deathScreen');
 const deathScore = document.getElementById('deathScore');
+const restartButton = document.getElementById('restartButton');
 
 const gridSize = 20;
 const canvasSize = 400;
@@ -16,6 +17,7 @@ let score = 0;
 let gameStarted = false;
 let snakeSpeed = 70; // Hard mode speed
 let maxFood = 1;
+let deathScreenTimer = 3000; // Death screen display time in milliseconds
 
 function drawRect(x, y, width, height, color) {
     ctx.fillStyle = color;
@@ -89,10 +91,13 @@ function gameLoop() {
     if (!gameStarted) return;
 
     if (checkCollision()) {
-        document.getElementById('finalScore').textContent = `Final Score: ${score}`;
-        deathScore.textContent = `Final Score: ${score}`;
+        document.getElementById('deathScore').textContent = `Final Score: ${score}`;
         showDeathScreen();
-        resetGame();
+        setTimeout(() => {
+            resetGame();
+            hideDeathScreen();
+            gameLoop(); // Restart game loop after resetting
+        }, deathScreenTimer);
         return;
     }
 
@@ -111,7 +116,6 @@ function startGame() {
     maxFood = 1; // Hard mode
     snakeSpeed = 70; // Hard mode speed
     document.getElementById('score').textContent = `Score: ${score}`;
-    document.getElementById('finalScore').textContent = `Final Score: 0`;
     snake = [{ x: gridSize * 5, y: gridSize * 5 }];
     direction = { x: gridSize, y: 0 };
     food = [];
@@ -128,7 +132,6 @@ function resetGame() {
     food = [];
     score = 0;
     document.getElementById('score').textContent = `Score: ${score}`;
-    document.getElementById('finalScore').textContent = `Final Score: ${score}`;
 }
 
 function showDeathScreen() {
@@ -142,12 +145,15 @@ function hideDeathScreen() {
 document.getElementById('startButton').addEventListener('click', startGame);
 document.getElementById('resetButton').addEventListener('click', () => {
     resetGame();
-    if (!gameStarted) startGame();
+    hideDeathScreen();
+});
+restartButton.addEventListener('click', () => {
+    resetGame();
+    hideDeathScreen();
+    gameLoop(); // Restart game loop after resetting
 });
 
 document.addEventListener('keydown', event => {
-    if (!gameStarted) return;
-
     switch (event.key) {
         case 'ArrowUp':
             if (direction.y === 0) direction = { x: 0, y: -gridSize };
@@ -161,16 +167,16 @@ document.addEventListener('keydown', event => {
         case 'ArrowRight':
             if (direction.x === 0) direction = { x: gridSize, y: 0 };
             break;
-        case 'W':
+        case 'w':
             if (direction.y === 0) direction = { x: 0, y: -gridSize };
             break;
-        case 'S':
+        case 's':
             if (direction.y === 0) direction = { x: 0, y: gridSize };
             break;
-        case 'A':
+        case 'a':
             if (direction.x === 0) direction = { x: -gridSize, y: 0 };
             break;
-        case 'D':
+        case 'd':
             if (direction.x === 0) direction = { x: gridSize, y: 0 };
             break;
     }

@@ -50,13 +50,10 @@
         button:hover {
             background-color: #21a1f1;
         }
-        #score, #finalScore {
+        #score {
             font-size: 20px;
             margin: 10px 0;
             font-weight: bold;
-        }
-        #finalScore {
-            margin-top: 20px;
         }
         .instructions {
             margin-top: 20px;
@@ -85,6 +82,9 @@
             font-weight: bold;
             display: none; /* Initially hidden */
         }
+        #deathScreen button {
+            margin-top: 20px;
+        }
     </style>
 </head>
 <body>
@@ -94,19 +94,19 @@
             <div id="score">Score: 0</div>
             <button id="startButton">Start</button>
             <button id="resetButton">Reset</button>
-            <div id="finalScore">Final Score: 0</div>
             <div class="instructions">
                 <h3>Controls:</h3>
-                <p><strong>Arrow Keys:</strong> up, down, left, or right.</p>
-                <p><strong>W:</strong> up</p>
-                <p><strong>S:</strong> down</p>
-                <p><strong>A:</strong> left</p>
-                <p><strong>D:</strong> right</p>
+                <p><strong>Arrow Keys:</strong> Move the snake up, down, left, or right.</p>
+                <p><strong>W:</strong> Move the snake up.</p>
+                <p><strong>S:</strong> Move the snake down.</p>
+                <p><strong>A:</strong> Move the snake left.</p>
+                <p><strong>D:</strong> Move the snake right.</p>
             </div>
         </div>
         <div id="deathScreen">
             <p>Game Over!</p>
             <p id="deathScore">Final Score: 0</p>
+            <button id="restartButton">Restart Game</button>
         </div>
     </div>
     <script src="snake.js"></script>
